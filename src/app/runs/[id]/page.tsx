@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getSubmissionById } from "@/lib/queries";
 import { FlagButton } from "@/components/flag-button";
+import { CopyRunLink } from "@/components/copy-run-link";
+import { formatRelativeTime } from "@/lib/format-time";
 
 export async function generateMetadata({
   params,
@@ -30,6 +32,7 @@ export default async function RunPage({
   const session = await auth();
   const { submission, gpu, workload, user } = row;
   const metrics = submission.metrics;
+  const submittedAt = new Date(submission.createdAt);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -74,7 +77,7 @@ export default async function RunPage({
           ["Submitter", `@${user.login}`],
           [
             "Submitted",
-            new Date(submission.createdAt).toLocaleString(),
+            `${submittedAt.toLocaleString()} (${formatRelativeTime(submittedAt)})`,
           ],
         ].map(([label, value]) => (
           <div key={label} className="border-b border-[var(--line)] pb-3">
@@ -126,6 +129,7 @@ export default async function RunPage({
       )}
 
       <div className="mt-10 flex flex-wrap items-center gap-4">
+        <CopyRunLink path={`/runs/${submission.id}`} />
         <Link
           href={`/gpus/${gpu.slug}`}
           className="text-sm text-[var(--muted)] hover:text-[var(--fg)]"

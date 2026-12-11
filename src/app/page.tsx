@@ -3,6 +3,7 @@ import { LandingHero } from "@/components/home/landing-hero";
 import { WorkloadStrip } from "@/components/home/workload-strip";
 import { GpuMatrix } from "@/components/home/gpu-matrix";
 import { HowItWorks } from "@/components/home/how-it-works";
+import { sortWorkloads } from "@/lib/catalog";
 import { listGpus, listWorkloads, queryLeaderboard } from "@/lib/queries";
 
 export default async function HomePage() {
@@ -43,7 +44,7 @@ export default async function HomePage() {
         previewRuns={previewRuns}
       />
 
-      <WorkloadStrip workloads={workloads} />
+      <WorkloadStrip workloads={sortWorkloads(workloads)} />
       <GpuMatrix gpus={gpus} />
 
       <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">

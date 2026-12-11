@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { FilterBar } from "@/components/filters";
+import { LeaderboardShellSkeleton } from "@/components/leaderboard-shell-skeleton";
 import { LeaderboardChart } from "@/components/leaderboard-chart";
 import {
   listFingerprints,
@@ -20,11 +22,7 @@ export default function LeaderboardPage({
 }) {
   return (
     <Suspense
-      fallback={
-        <div className="mx-auto max-w-6xl px-4 py-12 text-[var(--muted)] sm:px-6">
-          Loading leaderboard…
-        </div>
-      }
+      fallback={<LeaderboardShellSkeleton />}
     >
       <LeaderboardPageContent searchParams={searchParams} />
     </Suspense>
@@ -37,6 +35,13 @@ async function LeaderboardPageContent({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
+  const hasFilters = Object.entries(sp).some(
+    ([, value]) => value !== undefined && value !== "",
+  );
+  if (!hasFilters) {
+    redirect("/leaderboard?workload=vllm-serving&precision=bf16");
+  }
+
   const workload = typeof sp.workload === "string" ? sp.workload : undefined;
   const gpu = typeof sp.gpu === "string" ? sp.gpu : undefined;
   const precision = typeof sp.precision === "string" ? sp.precision : undefined;

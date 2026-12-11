@@ -109,3 +109,15 @@ a {
 .scan-line {
   animation: pulse-line 3.2s ease-in-out infinite;
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

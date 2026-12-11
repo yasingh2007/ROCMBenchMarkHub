@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
+import { sharedOpenGraph, sharedTwitter } from "@/lib/site-metadata";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
   },
   description:
     "Compare AMD Instinct, Radeon, and NVIDIA GPUs on Llama 3, DeepSeek, Stable Diffusion, PyTorch training, and vLLM serving.",
+  openGraph: sharedOpenGraph(),
+  twitter: sharedTwitter(),
 };
 
 export const instant = false;

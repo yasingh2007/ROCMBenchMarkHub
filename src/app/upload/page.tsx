@@ -6,6 +6,8 @@ import { EXAMPLE_UPLOAD } from "@/lib/schemas/upload";
 
 export const metadata = {
   title: "Upload",
+  description:
+    "Submit a Zod-validated JSON benchmark result for Llama 3, DeepSeek, vLLM serving, and more.",
 };
 
 export default async function UploadPage() {

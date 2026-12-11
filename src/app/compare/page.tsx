@@ -6,6 +6,8 @@ import { listGpus, listWorkloads, queryLeaderboard } from "@/lib/queries";
 
 export const metadata = {
   title: "Compare GPUs",
+  description:
+    "Pick workloads and GPUs to compare best published runs side by side on ROCm Benchmark Hub.",
 };
 
 export default function ComparePage({

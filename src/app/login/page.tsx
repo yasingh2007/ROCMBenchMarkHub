@@ -1,6 +1,7 @@
 import { signIn, auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata = {
   title: "Sign in",
@@ -14,8 +15,10 @@ export default function LoginPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-md px-4 py-20 text-[var(--muted)] sm:px-6">
-          Loading…
+        <div className="mx-auto max-w-md space-y-4 px-4 py-20 sm:px-6">
+          <Skeleton className="h-9 w-40" />
+          <Skeleton className="h-5 w-full" />
+          <Skeleton className="mt-6 h-32 w-full" />
         </div>
       }
     >
