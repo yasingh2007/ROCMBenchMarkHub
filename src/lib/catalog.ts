@@ -116,5 +116,23 @@ export const WORKLOAD_SEED = [
 export const GPU_SLUGS = GPU_SEED.map((g) => g.slug);
 export const WORKLOAD_SLUGS = WORKLOAD_SEED.map((w) => w.slug);
 
+/** Home page / nav display order (narrative flow). */
+export const WORKLOAD_DISPLAY_ORDER = [
+  "wl_vllm",
+  "wl_llama3",
+  "wl_deepseek",
+  "wl_sd",
+  "wl_pytorch_train",
+] as const;
+
+export function sortWorkloads<T extends { id: string }>(rows: T[]): T[] {
+  const order = new Map<string, number>(
+    WORKLOAD_DISPLAY_ORDER.map((id, index) => [id, index]),
+  );
+  return [...rows].sort(
+    (a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99),
+  );
+}
+
 export type GpuSlug = (typeof GPU_SEED)[number]["slug"];
 export type WorkloadSlug = (typeof WORKLOAD_SEED)[number]["slug"];

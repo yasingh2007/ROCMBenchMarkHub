@@ -36,6 +36,20 @@ export function LandingHero({
             fingerprints.
           </p>
 
+          {stats.runs === 0 && (
+            <div className="animate-rise-delay-2 mt-6 border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--fg)]">
+              <p className="font-medium">No benchmark runs in the database yet.</p>
+              <p className="mt-1 text-[var(--muted)]">
+                Load demo data with{" "}
+                <code className="text-[var(--fg)]">npm run db:seed</code> or{" "}
+                <Link href="/upload" className="text-[var(--accent)] hover:underline">
+                  upload your first JSON result
+                </Link>
+                .
+              </p>
+            </div>
+          )}
+
           <dl className="animate-rise-delay-2 mt-8 flex flex-wrap gap-6 border-y border-[var(--line)] py-5">
             {[
               { label: "GPUs tracked", value: stats.gpus },
@@ -119,8 +133,14 @@ export function LandingHero({
                 );
               })
             ) : (
-              <li className="text-sm text-[var(--muted)]">
-                No vLLM runs yet. Seed the database or upload the first result.
+              <li className="space-y-3 text-sm text-[var(--muted)]">
+                <p>No vLLM runs yet.</p>
+                <Link
+                  href="/upload"
+                  className="inline-block border border-[var(--line)] px-3 py-2 text-[var(--fg)] transition hover:border-[var(--accent)]"
+                >
+                  Upload a run
+                </Link>
               </li>
             )}
           </ul>
